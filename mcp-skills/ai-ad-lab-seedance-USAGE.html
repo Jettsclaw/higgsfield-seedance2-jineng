@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ad Lab — Seedance 2.0 Skill Library: Full Usage Guide</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #7d8590;
+    --border: #30363d;
+    --code-bg: #161b22;
+    --accent: #2f81f7;
+    --table-stripe: #161b22;
+    --table-header: #21262d;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --code-bg: #f6f8fa;
+      --accent: #0969da;
+      --table-stripe: #f6f8fa;
+      --table-header: #eaeef2;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 24px 16px 80px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 16px;
+  }
+  h1, h2, h3, h4 {
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  h1 { font-size: 1.85em; border-bottom: 1px solid var(--border); padding-bottom: 0.4em; }
+  h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+  h3 { font-size: 1.2em; }
+  h4 { font-size: 1.05em; }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2em 0;
+  }
+  p, li { margin: 0.5em 0; }
+  ul, ol { padding-left: 1.5em; }
+  blockquote {
+    border-left: 4px solid var(--border);
+    padding: 0.2em 1em;
+    color: var(--muted);
+    margin: 1em 0;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.92em;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; font-size: 1em; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: 0.94em;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--table-header); font-weight: 600; }
+  tr:nth-child(even) td { background: var(--table-stripe); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .toc {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 1.5em 0;
+  }
+  .toc ul { margin: 0.3em 0; padding-left: 1.4em; }
+  .skill-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 18px 18px;
+    margin: 1.2em 0;
+    background: var(--code-bg);
+  }
+  @media (max-width: 600px) {
+    body { font-size: 15px; padding: 16px 12px 60px; }
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+    pre { font-size: 0.82em; padding: 10px 12px; }
+    table { font-size: 0.86em; }
+    th, td { padding: 6px 8px; }
+  }
+  @media print {
+    body { color: #000; background: #fff; max-width: 100%; padding: 0; font-size: 11pt; }
+    pre, table, .skill-block { page-break-inside: avoid; }
+    h1, h2, h3 { page-break-after: avoid; }
+    a { color: #000; text-decoration: none; }
+    .skill-block { background: #f6f8fa; }
+    pre, code { background: #f6f8fa; }
+  }
+</style>
+</head>
+<body>
+
+<h1>AI Ad Lab — Seedance 2.0 Skill Library: Full Usage Guide</h1>
+
+<blockquote>Drop this file into any project as context. It explains every skill, how to invoke it, what to provide, and the underlying Higgsfield MCP workflow they all share.</blockquote>
+
+<hr>
+
+<h2>What this library is</h2>
+
+<p>15 specialized Claude skills that turn a creative brief into a Higgsfield <code>seedance_2_0</code> video generation. Each skill auto-loads when you describe a relevant kind of video — you don't need to invoke them manually. They handle prompt assembly, reference-media uploads, the <code>generate_video</code> call, and the async polling until the job completes.</p>
+
+<p>All 15 skills share the same backend (Higgsfield's <code>seedance_2_0</code> model) and the same workflow. They differ in <strong>prompt vocabulary, reference-image conventions, and the 2-second hook patterns</strong> appropriate to their category.</p>
+
+<hr>
+
+<h2>Verified model spec — the rules every skill plays by</h2>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Model ID</td><td><code>seedance_2_0</code></td></tr>
+<tr><td>Provider</td><td>Bytedance, served via Higgsfield</td></tr>
+<tr><td>Duration</td><td>integer 4–15 seconds</td></tr>
+<tr><td>Resolutions</td><td><code>480p</code>, <code>720p</code> (default), <code>1080p</code></td></tr>
+<tr><td>Modes</td><td><code>std</code> (quality) · <code>fast</code> (iteration)</td></tr>
+<tr><td>Genres</td><td><code>auto</code>, <code>action</code>, <code>horror</code>, <code>comedy</code>, <code>noir</code>, <code>drama</code>, <code>epic</code></td></tr>
+<tr><td>Aspect ratios</td><td><code>auto</code>, <code>21:9</code>, <code>16:9</code>, <code>4:3</code>, <code>1:1</code>, <code>3:4</code>, <code>9:16</code></td></tr>
+<tr><td>Media roles</td><td><code>image</code>, <code>start_image</code>, <code>end_image</code>, <code>video</code>, <code>audio</code></td></tr>
+<tr><td>Audio output</td><td>comes via <code>medias</code> with role <code>audio</code> (no separate <code>generate_audio</code> param)</td></tr>
+<tr><td>Hard ceiling</td><td><strong>15 seconds per generation.</strong> Longer pieces require multiple segments stitched in post.</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>The shared workflow (every skill follows this)</h2>
+
+<pre><code>[user describes a video]
+        ↓
+[skill auto-loads from trigger words]
+        ↓
+[skill asks for any missing inputs: subject, action, refs, duration, aspect ratio]
+        ↓
+[skill uploads any reference files via the Higgsfield MCP]
+        ↓
+[skill calls generate_video with model: "seedance_2_0"]
+        ↓
+[skill polls job_display every 60–90s until the job completes]
+        ↓
+[skill returns the final video URL]</code></pre>
+
+<h3>The 4 MCP tools used</h3>
+
+<table>
+<thead><tr><th>Tool</th><th>When</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>media_upload</code></td><td>Before generation, if user supplies files</td><td>Returns presigned <code>upload_url</code>s. The skill PUTs each file's bytes (or runs the returned curl).</td></tr>
+<tr><td><code>media_confirm</code></td><td>After uploads complete</td><td>Registers the upload and returns a UUID for use as <code>medias[].value</code>.</td></tr>
+<tr><td><code>generate_video</code></td><td>Submit the job</td><td>Returns a job ID. Generation runs async on Higgsfield.</td></tr>
+<tr><td><code>job_display</code></td><td>Poll for status</td><td>Wait 60–90s between calls. Repeat until the job returns a completed status.</td></tr>
+</tbody>
+</table>
+
+<p>A <code>medias[].value</code> can be: a UUID from <code>media_confirm</code>, a <code>job_id</code> from a prior generation, or any <code>https://</code> URL.</p>
+
+<hr>
+
+<h2>Reference-role mapping (quick cheat sheet)</h2>
+
+<table>
+<thead><tr><th>If the user provides...</th><th>Use role...</th></tr></thead>
+<tbody>
+<tr><td>First frame / character pose</td><td><code>start_image</code></td></tr>
+<tr><td>Last frame / final composition</td><td><code>end_image</code></td></tr>
+<tr><td>Style reference, mood-board, additional angle</td><td><code>image</code></td></tr>
+<tr><td>Existing video clip to extend or match motion from</td><td><code>video</code></td></tr>
+<tr><td>Music bed, voiceover, ASMR, score</td><td><code>audio</code></td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>How to use this library — the user's perspective</h2>
+
+<p>You don't need to know the skill names. Just describe the video you want; the matching skill auto-loads. Examples:</p>
+<ul>
+<li>"Make me a 10-second cinematic clip of a samurai in foggy bamboo" → <code>cinematic</code> loads</li>
+<li>"I need a TikTok hook that gets views" → <code>social-hook</code> loads</li>
+<li>"Animate these comic panels" → <code>comic-to-video</code> loads</li>
+<li>"Show off my watch from all sides" → <code>product-360</code> loads</li>
+</ul>
+<p>If multiple skills could fit (e.g. "fashion ad for TikTok" — could be <code>ecommerce-ad</code>, <code>fashion-lookbook</code>, or <code>social-hook</code>), the more specific industry skill usually wins. You can also explicitly say "use the fashion lookbook skill" to force a choice.</p>
+
+<hr>
+
+<h2>The 15 skills — full usage notes</h2>
+
+<p>Format for each entry: <strong>What it's for</strong>, <strong>Auto-load triggers</strong>, <strong>What to provide</strong>, <strong>Recommended parameters</strong>, <strong>Sample request</strong>, <strong>Gotchas</strong>.</p>
+
+<div class="skill-block">
+<h3>1. <code>ai-ad-lab-seedance-cinematic</code></h3>
+<p><strong>What it's for:</strong> Film-quality, blockbuster-feel videos. Dramatic lighting, lens language, depth of field, mood pieces, narrative shorts.</p>
+<p><strong>Auto-load triggers:</strong> cinematic, film look, movie scene, dramatic lighting, depth of field, lens flare, anamorphic, letterbox, noir, epic, Steadicam, dolly, crane shot. Also loads on requests describing a film-like aesthetic without using the word "cinematic."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Subject + action (1 line)</li>
+<li>Location / era / mood (one phrase)</li>
+<li>Optional: a reference frame (mood-board, pose, location photo)</li>
+<li>Optional: a music bed</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–15</code>, <code>aspect_ratio: "21:9"</code> for cinema feel or <code>"16:9"</code> for general, <code>resolution: "1080p"</code>, <code>genre: "drama" | "noir" | "epic"</code>, <code>mode: "std"</code>.</p>
+<p><strong>Sample request:</strong> "Make a 12-second cinematic clip of a detective lighting a cigarette in a noir warehouse, low-key chiaroscuro lighting, here's a reference photo of the actor."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Don't ask for &gt;15s. Split into two clips if needed.</li>
+<li>Hook stacking is good (1–2 hooks max in opening 2s) — more than that becomes whiplash.</li>
+<li>If user uploads a reference, decide: is it the first frame (<code>start_image</code>) or just a mood reference (<code>image</code>)?</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>2. <code>ai-ad-lab-seedance-3d-cgi</code></h3>
+<p><strong>What it's for:</strong> Pixar-style, photoreal, Unreal Engine, Blender, isometric 3D, ray-traced, toon-shaded — anything that should look rendered.</p>
+<p><strong>Auto-load triggers:</strong> 3D animation, CGI, rendered, Blender, Unreal Engine, octane render, ray tracing, volumetric, subsurface scattering, PBR, "make it look 3D", Pixar-style.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Subject (character / object / environment)</li>
+<li>Render style (Pixar / photoreal / Unreal / isometric / toon-shaded)</li>
+<li>Materials and surface finishes</li>
+<li>Optional: HDRI plate, character sheet, product photo</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 5–10</code>, <code>aspect_ratio: "16:9"</code>, <code>resolution: "1080p"</code>, <code>genre: "auto"</code> or <code>"epic"</code>, <code>mode: "std"</code> (CGI benefits from quality).</p>
+<p><strong>Sample request:</strong> "6-second Pixar-style fox character reveal — golden particles materialize into a cute anthropomorphic fox with subsurface scattering on the fur."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Specify the render style explicitly. "3D" alone is too vague.</li>
+<li>For photoreal product CGI, also consider <code>product-360</code> (it's image-reference-heavy and tuned for material fidelity).</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>3. <code>ai-ad-lab-seedance-cartoon</code></h3>
+<p><strong>What it's for:</strong> 2D cel-shaded, rubber-hose, hand-drawn, flat-vector, Cartoon-Network/Ghibli/motion-graphics style.</p>
+<p><strong>Auto-load triggers:</strong> cartoon, animation, cel-shaded, hand-drawn, illustrated, flat design animation, vector animation, retro cartoon, rubber hose, motion graphics. Loads even on vague asks like "make it animated" or "fun colorful style."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Character description</li>
+<li>Animation style (rubber-hose / cel-shaded / flat-vector / Ghibli / Saturday-morning)</li>
+<li>Action beats</li>
+<li>Optional: character model sheet</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 5–10</code>, <code>aspect_ratio: "16:9"</code> or <code>"1:1"</code>, <code>resolution: "1080p"</code>, <code>genre: "comedy"</code> for slapstick / <code>"auto"</code> otherwise.</p>
+<p><strong>Sample request:</strong> "8-second rubber-hose cartoon of a cat doing a goofy wave dance with art-deco background."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Specify outline weight (e.g. "2–3px black outlines") if it matters — vague style descriptions yield generic results.</li>
+<li>For 12fps retro feel vs 24fps modern feel, say so explicitly.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>4. <code>ai-ad-lab-seedance-comic-to-video</code></h3>
+<p><strong>What it's for:</strong> Animating static sequential art — Western comics, manga, webtoons, storyboards.</p>
+<p><strong>Auto-load triggers:</strong> comic to video, manga animation, panel animation, storyboard to video, webtoon animation, "make this drawing move", "animate this page."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>The panels themselves (every panel needs uploading)</li>
+<li>Reading order: Western LTR / manga RTL / webtoon vertical</li>
+<li>Tone (action / drama / comedy)</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 4–8</code>, <code>aspect_ratio: "16:9"</code> (Western/manga) or <code>"9:16"</code> (webtoon), <code>resolution: "1080p"</code>, <code>genre</code> matching tone.</p>
+<p><strong>Sample request:</strong> "Animate these 3 panels of Superman punching Darkseid as a 5-second action clip, Western LTR reading order."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>This skill is <strong>multi-image-heavy</strong>. Upload every panel: first → <code>start_image</code>, last → <code>end_image</code>, middle → <code>image</code> role.</li>
+<li>Reading order matters; the camera move tracks it. Don't skip this question.</li>
+<li>Speech-bubble lettering should not be rewritten — only the bubble shape animates.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>5. <code>ai-ad-lab-seedance-fight-scenes</code></h3>
+<p><strong>What it's for:</strong> Combat — martial arts, sword duels, brawls, superhero clashes, chase action.</p>
+<p><strong>Auto-load triggers:</strong> fight, combat, battle, martial arts, action scene, choreography, duel, sword fight, kung fu, chase, brawl, punch, kick, weapon combat, superhero fight.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Combat style (kung fu / sword / boxing / superhero / chase)</li>
+<li>Combatants (1 line each)</li>
+<li>Environment</li>
+<li>Climactic beat (knockout / parry / weapon clash / ground slam)</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 5–10</code>, <code>aspect_ratio: "21:9"</code> for cinematic action or <code>"16:9"</code> standard, <code>resolution: "1080p"</code>, <code>genre: "action"</code>, <code>mode: "std"</code>.</p>
+<p><strong>Sample request:</strong> "8-second samurai duel at sunset in a bamboo grove, blade-draw flash hook, single decisive cut at the end."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>The model handles 1v1 well. Group brawls (3+) get muddy — keep choreography simple if multi-combatant.</li>
+<li>Slow-motion at impact (0.25×) reads well; full-clip slow-mo feels slack.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>6. <code>ai-ad-lab-seedance-motion-design-ad</code></h3>
+<p><strong>What it's for:</strong> SaaS / software / app / tech product ads — UI showcases, feature highlights, dashboard reveals.</p>
+<p><strong>Auto-load triggers:</strong> software ad, SaaS video, product launch, app promo, tech commercial, UI animation, motion design ad, startup video, product demo, feature showcase.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Product type</li>
+<li>Feature(s) to showcase</li>
+<li>Brand colors and style tone (Dark Premium / Clean Minimal / Neon Cyber / etc.)</li>
+<li>Primary CTA</li>
+<li>Optional: UI screenshots / dashboard mocks / logo lockup</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 6–12</code>, <code>aspect_ratio: "16:9"</code> (LinkedIn/YT) or <code>"9:16"</code> (mobile-first), <code>resolution: "1080p"</code>, <code>genre: "auto"</code>, <code>mode: "std"</code>.</p>
+<p><strong>Sample request:</strong> "10-second SaaS dashboard launch ad in Dark Premium tone, here are 3 UI mocks. Headline 'See your data in one place,' CTA 'Start Free Today.'"</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Real UI screenshots as <code>image</code> references dramatically improve fidelity.</li>
+<li>Don't try to fit 6 features in 8s — pick 2–3 hero features.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>7. <code>ai-ad-lab-seedance-ecommerce-ad</code></h3>
+<p><strong>What it's for:</strong> Product ads for e-commerce — fashion, beauty, electronics, food, jewelry, home goods.</p>
+<p><strong>Auto-load triggers:</strong> product ad, e-commerce, product showcase, Amazon video, Shopify ad, Instagram shop, TikTok shop, product commercial, fashion video, beauty ad, food ad, dropshipping video.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Product category</li>
+<li>Key feature/benefit</li>
+<li>Target audience and platform</li>
+<li>Price + CTA</li>
+<li><strong>Clean product hero photo</strong> (this is critical for color/material fidelity)</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–15</code>, <code>aspect_ratio: "9:16"</code> (TikTok Shop / Reels — strongest converter) or <code>"1:1"</code> (IG feed), <code>resolution: "1080p"</code>.</p>
+<p><strong>Sample request:</strong> "15-second skincare serum ad for IG Reels — luxury feel, women 25–45, here's the bottle photo. Price $68, CTA 'SHOP SERUM'."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>The product photo as <code>start_image</code> is critical. Without it, color/material may drift.</li>
+<li>30-second ads exceed the 15s ceiling. Generate two 15s segments and stitch in CapCut.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>8. <code>ai-ad-lab-seedance-anime-action</code></h3>
+<p><strong>What it's for:</strong> Japanese animation aesthetics — shonen, seinen, mecha, magical-girl, slice-of-life, OP/ED openings, isekai.</p>
+<p><strong>Auto-load triggers:</strong> anime, Japanese animation, shonen, seinen, manga style video, anime fight, anime opening, sakura, chibi, kawaii, mecha, isekai, "make it look like an anime."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Subgenre (shonen / seinen / mecha / slice-of-life / magical-girl / isekai)</li>
+<li>Character description (eye style, hair, costume)</li>
+<li>Action beat</li>
+<li>Optional: character ref, J-rock or orchestral track</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 6–10</code>, <code>aspect_ratio: "16:9"</code> standard or <code>"21:9"</code> cinematic OP, <code>resolution: "1080p"</code>, <code>genre: "action"</code> shonen / <code>"drama"</code> slice-of-life.</p>
+<p><strong>Sample request:</strong> "8-second shonen power-up moment with gold aura, male character with spiky hair on a cliffside at sunset, J-rock score."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Cel-shading and limited animation are signature anime looks. Specify "cel-shaded, limited animation, key impact frames" or you'll get smoother (less anime) motion.</li>
+<li>Speed lines are visual indicators — describe them as actual visual elements, not just "speed lines effect."</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>9. <code>ai-ad-lab-seedance-product-360</code></h3>
+<p><strong>What it's for:</strong> Turntables, multi-angle product reveals, hero rotations, exploded views, unboxing sequences. Heavily image-reference-driven.</p>
+<p><strong>Auto-load triggers:</strong> product 360, turntable, product rotation, multi-angle, product reveal, product showcase, hero shot, beauty shot, product spin, unboxing.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Product category (watch / electronics / cosmetic / shoe / jewelry / packaged-good)</li>
+<li>Key surfaces to highlight</li>
+<li>Rotation speed (slow luxury / medium hero / fast e-com)</li>
+<li>Background (white seamless / dark studio / lifestyle)</li>
+<li><strong>Cleanest possible product photo</strong> (mandatory)</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–15</code>, <code>aspect_ratio: "1:1"</code> e-com or <code>"16:9"</code> web hero, <code>resolution: "1080p"</code>.</p>
+<p><strong>Sample request:</strong> "10-second luxury watch turntable on a dark background, slow rotation, halo light flare, here's the product photo."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Without a <code>start_image</code>, expect material drift. Always upload the product.</li>
+<li>Rotation pacing: 10–15s/rev for luxury, 5–8s for tech, 2–4s for fashion drops.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>10. <code>ai-ad-lab-seedance-music-video</code></h3>
+<p><strong>What it's for:</strong> Music videos — beat-synced visuals, performance shots, lyric clips, EDM visualizers, narrative MVs.</p>
+<p><strong>Auto-load triggers:</strong> music video, lyric video, beat sync, music visualization, performance video, concert visual, song video, beat drop visual, "video for this track."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Song genre (hip-hop / pop / rock / EDM / R&amp;B / indie / classical)</li>
+<li>Mode: performance vs narrative vs visualizer</li>
+<li>Artist look</li>
+<li><strong>The track itself</strong> (audio file or reference) — this is the primary input</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–15</code> (one hook segment), <code>aspect_ratio: "9:16"</code> for TikTok/Reels lyric clips or <code>"16:9"</code> for YT music video, <code>resolution: "1080p"</code>, <code>genre</code> matching mood.</p>
+<p><strong>Sample request:</strong> "8-second hip-hop performance hook for my track, dark warehouse vibe, here's the audio file."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Audio is the critical reference. Without it, beat sync is impossible.</li>
+<li>For full music videos (&gt;15s), generate hook → verse → chorus segments separately.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>11. <code>ai-ad-lab-seedance-social-hook</code></h3>
+<p><strong>What it's for:</strong> Viral scroll-stoppers for TikTok / Reels / Shorts. Optimized for first-2-seconds completion-rate signals.</p>
+<p><strong>Auto-load triggers:</strong> social media video, TikTok, Instagram Reels, YouTube Shorts, viral video, hook, scroll-stopper, short-form, trending, "make something that gets views."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Hook category (visual shock / curiosity gap / emotional / pattern interrupt / direct address)</li>
+<li>Creator type (talking-head / hands-only / lifestyle / B-roll)</li>
+<li>Payoff (transformation / reveal / punchline / lesson)</li>
+<li>Trending sound or original VO</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–14</code>, <code>aspect_ratio: "9:16"</code> (mandatory), <code>resolution: "1080p"</code>, <code>genre: "auto"</code> / <code>"comedy"</code> / <code>"drama"</code>.</p>
+<p><strong>Sample request:</strong> "Satisfying transformation hook for TikTok — dirty-shoe-to-clean reveal, ASMR scrubbing audio, text 'WATCH WHAT HAPPENS' at 1.2s."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Always lock to <code>9:16</code>. Other aspect ratios fail on TikTok/Reels.</li>
+<li>The first 2 seconds are everything. Don't waste them on intros, brand mentions, or setup beyond the hook.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>12. <code>ai-ad-lab-seedance-brand-story</code></h3>
+<p><strong>What it's for:</strong> Brand narrative — origin stories, mission films, founder stories, culture videos, anthems.</p>
+<p><strong>Auto-load triggers:</strong> brand story, brand video, company story, origin story, about us, mission video, brand film, brand anthem, corporate video, company culture, founder story, brand narrative.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Brand name</li>
+<li>Story type (origin / mission / founder / culture / customer-impact)</li>
+<li>Emotional register (inspirational / warm / bold / calm / playful / serious)</li>
+<li>Key visual metaphor</li>
+<li>Optional: founder photos, existing brand footage, voiceover</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 12–15</code> per segment, <code>aspect_ratio: "16:9"</code> or <code>"21:9"</code> cinematic, <code>resolution: "1080p"</code>, <code>genre: "drama"</code>.</p>
+<p><strong>Sample request:</strong> "Tell our startup origin story — two founders met in a coffee shop and built a SaaS, warm/nostalgic register, 15-second opening segment."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Brand films are usually &gt;15s. Plan for 2–3 segments stitched in post.</li>
+<li>Avoid over-stylizing. "Authenticity" is the core — real humans, real environments, real emotion.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>13. <code>ai-ad-lab-seedance-fashion-lookbook</code></h3>
+<p><strong>What it's for:</strong> Fashion videos — lookbooks, model walks, outfit reveals, fabric showcases, brand campaigns.</p>
+<p><strong>Auto-load triggers:</strong> fashion video, lookbook, model showcase, outfit, style guide, fashion campaign, runway, streetwear, OOTD, fashion film, "show off this outfit."</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Outfit description (garment, fit, fabric, color)</li>
+<li>Model direction (power-walk / contemplative / strut / pose)</li>
+<li>Location (studio / street / nature / architectural)</li>
+<li>Brand vibe (minimalist / luxury / streetwear / editorial)</li>
+<li>Optional: model + outfit reference photo</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 8–15</code>, <code>aspect_ratio: "9:16"</code> (Reels/TikTok) / <code>"1:1"</code> (IG feed) / <code>"16:9"</code> (campaign), <code>resolution: "1080p"</code>, <code>genre: "drama"</code> for high-fashion / <code>"auto"</code> editorial.</p>
+<p><strong>Sample request:</strong> "15-second editorial fashion film, oversized linen shirt, white minimalist studio, contemplative slow-paced model direction."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Specify the fabric — it changes how the camera/lighting plan works (silk needs slow-mo flow, denim needs texture macro).</li>
+<li>Model attitude matters more than the model's face — pick a direction style explicitly.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>14. <code>ai-ad-lab-seedance-food-beverage</code></h3>
+<p><strong>What it's for:</strong> Food and drink videos — restaurant promos, recipe content, ASMR, cocktail rituals, beverage ads.</p>
+<p><strong>Auto-load triggers:</strong> food video, recipe, cooking, restaurant, beverage, food ad, food ASMR, menu, café, cocktail, food photography, mukbang.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Dish or drink type</li>
+<li>The "money shot" (cheese pull / pour / cut / sizzle / scoop / drizzle)</li>
+<li>Styling (rustic / minimalist / luxury)</li>
+<li>Platform</li>
+<li>Hero photo of the dish</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 6–12</code>, <code>aspect_ratio: "9:16"</code> TikTok / <code>"1:1"</code> IG / <code>"16:9"</code> restaurant promo, <code>resolution: "1080p"</code>.</p>
+<p><strong>Sample request:</strong> "10-second upscale cocktail bar Old Fashioned pour, moody warm tungsten lighting, ice-clink ASMR + faint jazz."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>The money shot is the whole video. Pick exactly one and build everything around it.</li>
+<li>Steam, condensation, and oil drizzle need backlight to read on camera — specify it.</li>
+</ul>
+</div>
+
+<div class="skill-block">
+<h3>15. <code>ai-ad-lab-seedance-real-estate</code></h3>
+<p><strong>What it's for:</strong> Property tours, architecture, interior design showcases, luxury listings.</p>
+<p><strong>Auto-load triggers:</strong> real estate, property, house, apartment, architecture, interior design, home tour, listing video, property marketing, virtual tour, building, construction, renovation, home staging.</p>
+<p><strong>What to provide:</strong></p>
+<ul>
+<li>Property type (luxury home / urban condo / modern build / historic / commercial)</li>
+<li>Key selling points (view / kitchen / pool / location / craftsmanship)</li>
+<li>Tone (luxury aspirational / family-friendly / urban modern)</li>
+<li>5–10 reference photos: exterior, key rooms, view, outdoor</li>
+</ul>
+<p><strong>Recommended params:</strong> <code>duration: 12–15</code> per segment, <code>aspect_ratio: "16:9"</code> MLS / <code>"21:9"</code> luxury cinematic / <code>"9:16"</code> Reels, <code>resolution: "1080p"</code>, <code>genre: "drama"</code>.</p>
+<p><strong>Sample request:</strong> "Luxury waterfront home opening segment — drone-aerial reveal, golden-hour, 12 seconds. Here are 5 photos: exterior, foyer, great room, kitchen, ocean view."</p>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li>Full property tours need multiple segments. Plan: opening (drone + entry), interior tour, outdoor + twilight close.</li>
+<li>Twilight transitions are great but they need a <code>end_image</code> of the lit-up exterior to land.</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>When two skills could fit — disambiguation rules</h2>
+
+<table>
+<thead><tr><th>Situation</th><th>Pick</th></tr></thead>
+<tbody>
+<tr><td>"Fashion ad for TikTok"</td><td><code>fashion-lookbook</code> (more specific category vocab) over <code>social-hook</code></td></tr>
+<tr><td>"Product video for my Shopify"</td><td><code>ecommerce-ad</code> if it's a full ad with price/CTA, <code>product-360</code> if it's just a hero spin</td></tr>
+<tr><td>"Brand video for our startup"</td><td><code>brand-story</code> if narrative; <code>motion-design-ad</code> if SaaS feature focus</td></tr>
+<tr><td>"Music video clip for IG"</td><td><code>music-video</code> (track-driven) — <code>social-hook</code> only if no track</td></tr>
+<tr><td>"Cinematic anime fight"</td><td><code>anime-action</code> over <code>fight-scenes</code> (anime aesthetics dominate)</td></tr>
+<tr><td>"Animated explainer with characters"</td><td><code>cartoon</code> for 2D; <code>3d-cgi</code> for rendered</td></tr>
+<tr><td>"Cocktail ad for a bar"</td><td><code>food-beverage</code> over <code>ecommerce-ad</code></td></tr>
+<tr><td>"Real estate Reel"</td><td><code>real-estate</code> over <code>social-hook</code></td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Common errors and how to fix them</h2>
+
+<table>
+<thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Job rejected: invalid duration</td><td>Asked for &gt;15s or non-integer</td><td>Clamp to 4–15 integer; split longer pieces</td></tr>
+<tr><td>Job rejected: invalid aspect ratio</td><td>Used a ratio not in the list</td><td>Use one of <code>auto / 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16</code></td></tr>
+<tr><td>Color/material drifts on product</td><td>No <code>start_image</code> provided</td><td>Upload a clean product photo and supply it as <code>start_image</code></td></tr>
+<tr><td>Beat sync looks random in music video</td><td>No audio reference uploaded</td><td>Upload the track as <code>audio</code> role</td></tr>
+<tr><td>Generation never finishes</td><td>Polling didn't continue</td><td>Keep calling <code>job_display</code> every 60–90s; some jobs take 2–3 minutes</td></tr>
+<tr><td>Audio is silent</td><td>Tried to set <code>generate_audio: true</code></td><td>Remove that param. Provide a music/VO reference via <code>medias</code> audio role</td></tr>
+<tr><td>Comic animation misreads order</td><td>Reading order not specified</td><td>Always declare LTR / RTL / vertical</td></tr>
+<tr><td>Fashion fabric doesn't move right</td><td>Fabric type not specified</td><td>Name the fabric (silk / denim / leather / chiffon); each has a different motion language</td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>Recipe: full property tour from one photo set</h2>
+<p>User has 8 photos of a luxury home and wants a 36-second tour.</p>
+
+<pre><code>Segment 1 (15s, opening)
+  - Skill: real-estate
+  - Hook: drone-aerial-swoop
+  - Refs: exterior → start_image, foyer → image, view → end_image
+  - Params: duration 15, 21:9, drama
+
+Segment 2 (15s, interior tour)
+  - Skill: real-estate
+  - Hook: window-view-hero
+  - Refs: kitchen → image, primary suite → image, view → end_image
+  - Params: duration 15, 21:9, drama
+
+Segment 3 (6s, twilight close)
+  - Skill: real-estate
+  - Hook: day-to-night
+  - Refs: pool → start_image, twilight exterior → end_image
+  - Params: duration 6, 21:9, drama
+
+Stitch in post (CapCut, Premiere, DaVinci) with cross-dissolves.</code></pre>
+
+<hr>
+
+<h2>Recipe: e-commerce ad → 360 hero → social cut from one product</h2>
+
+<pre><code>1. ai-ad-lab-seedance-product-360 → 10s hero turntable, 1:1, white seamless
+2. ai-ad-lab-seedance-ecommerce-ad → 15s full ad with CTA, 9:16, lifestyle
+3. ai-ad-lab-seedance-social-hook → 8s scroll-stopping cutdown for TikTok, 9:16, with trending audio
+
+All three reuse the same product photo (uploaded once, UUID reused as medias[].value).</code></pre>
+
+<hr>
+
+<h2>Patterns to remember</h2>
+<ul>
+<li><strong>The first 2 seconds are sacred.</strong> Every skill has a hook framework. Use it.</li>
+<li><strong>Reference images are the most important input</strong> for any skill where consistency matters (product, comic, fashion, brand-story founders, real-estate properties).</li>
+<li><strong>Audio is a reference</strong>, not a generation flag. Upload it as <code>medias[role: audio]</code>.</li>
+<li><strong>15s is the ceiling.</strong> Plan for segments if you need longer.</li>
+<li><strong><code>mode: "std"</code> for hero output, <code>mode: "fast"</code> only for iteration.</strong></li>
+<li><strong><code>9:16</code> for everything mobile-first.</strong> TikTok, Reels, Shorts, vertical billboards.</li>
+<li><strong>Polling is async.</strong> Don't block. Tell the user generation is in progress and check <code>job_display</code> periodically.</li>
+</ul>
+
+<hr>
+
+<h2>File locations</h2>
+
+<pre><code>~/.claude/skills/
+├── ai-ad-lab-seedance-INDEX.md          ← table-of-contents view
+├── ai-ad-lab-seedance-USAGE.md          ← markdown source
+├── ai-ad-lab-seedance-USAGE.html        ← this file
+├── ai-ad-lab-seedance-cinematic/SKILL.md
+├── ai-ad-lab-seedance-3d-cgi/SKILL.md
+├── ai-ad-lab-seedance-cartoon/SKILL.md
+├── ai-ad-lab-seedance-comic-to-video/SKILL.md
+├── ai-ad-lab-seedance-fight-scenes/SKILL.md
+├── ai-ad-lab-seedance-motion-design-ad/SKILL.md
+├── ai-ad-lab-seedance-ecommerce-ad/SKILL.md
+├── ai-ad-lab-seedance-anime-action/SKILL.md
+├── ai-ad-lab-seedance-product-360/SKILL.md
+├── ai-ad-lab-seedance-music-video/SKILL.md
+├── ai-ad-lab-seedance-social-hook/SKILL.md
+├── ai-ad-lab-seedance-brand-story/SKILL.md
+├── ai-ad-lab-seedance-fashion-lookbook/SKILL.md
+├── ai-ad-lab-seedance-food-beverage/SKILL.md
+└── ai-ad-lab-seedance-real-estate/SKILL.md</code></pre>
+
+<p class="muted">To save as PDF on iOS: open this file in Safari → tap Share → "Options" → tick "PDF" → Save to Files.<br>
+On Android: open in Chrome → ⋮ menu → Share → Print → "Save as PDF".</p>
+
+</body>
+</html>
